@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TikTok connected · Score Pixel Tips</title>
+<link rel="icon" href="assets/avatar.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+  <header>
+    <a href="./"><img src="assets/logo.png" alt="Score Pixel Tips logo"></a>
+    <div class="brand">SCORE <b>PIXEL</b> TIPS</div>
+  </header>
+  <h1>TikTok login</h1>
+  <p id="poruka">This page receives the one-time code after the account owner connects TikTok to our publishing app. Nothing is stored on this site.</p>
+  <p><code id="kod" style="word-break: break-all; background: #1b2a55; padding: 8px; display: none;"></code></p>
+  <footer><p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p></footer>
+</main>
+<script>
+  // Prikazuje jednokratni kod iz adrese (samo vlasniku u njegovom pregledaču); ništa se ne šalje nigde.
+  var p = new URLSearchParams(location.search);
+  var kod = p.get('code');
+  if (kod) {
+    var el = document.getElementById('kod');
+    el.textContent = kod;
+    el.style.display = 'block';
+    document.getElementById('poruka').textContent = 'Connected. Copy this one-time code into your local tool within a few minutes:';
+  } else if (p.get('error')) {
+    document.getElementById('poruka').textContent = 'TikTok returned an error: ' + p.get('error');
+  }
+</script>
+</body>
+</html>
